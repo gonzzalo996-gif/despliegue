@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const cors = require('cors');
+require('dotenv').config();
 const { authenticateToken } = require('./utils/auth');
 
 var indexRouter = require('./routes/index');

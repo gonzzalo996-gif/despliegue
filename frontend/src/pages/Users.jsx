@@ -12,7 +12,7 @@ function Users() {
   const token = localStorage.getItem('token');
 
   function loadUsers() {
-    fetch('http://localhost:3000/api/users', {
+    fetch('${import.meta.env.VITE_API_URL}/api/users', {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -48,7 +48,7 @@ function Users() {
     setError('');
 
     const method = form.id ? 'PUT' : 'POST';
-    const url = form.id ? `http://localhost:3000/api/users/${form.id}` : 'http://localhost:3000/api/users';
+    const url = form.id ? `${import.meta.env.VITE_API_URL}/api/users/${form.id}` : `${import.meta.env.VITE_API_URL}/api/users`;
 
     try {
       const response = await fetch(url, {
@@ -81,7 +81,7 @@ function Users() {
 
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:3000/api/users/${id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`

@@ -19,7 +19,7 @@ function Dashboard() {
       setUser(storedUser);
     }
 
-    fetch('http://localhost:3000/api/login/me', {
+    fetch(`${import.meta.env.VITE_API_URL}/api/login/me`, {
       headers: {
         Authorization: `Bearer ${token}`
       }

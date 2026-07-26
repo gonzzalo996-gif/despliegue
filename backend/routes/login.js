@@ -29,6 +29,8 @@ router.post('/', async function(req, res, next) {
 
     try {
       const [rows] = await pool.query('SELECT * FROM `user` WHERE username = ?', [username]);
+
+        console.log("Resultado de la consulta:", rows);//temporal
       if (rows.length > 0) {
         user = rows[0];
       }
@@ -44,7 +46,14 @@ router.post('/', async function(req, res, next) {
       return res.status(401).json({ message: 'Nombre de usuario o contraseña incorrectos' });
     }
 
-    const isValidPassword = await verifyPassword(password, user.password);
+   // const isValidPassword = await verifyPassword(password, user.password);
+
+   console.log("Usuario BD:", user);
+console.log("Password recibido:", password);
+console.log("Password guardado:", user.password);
+console.log("PasswordHash guardado:", user.passwordHash);
+
+const isValidPassword = await verifyPassword(password, user.passwordHash);
 
     if (!isValidPassword) {
       return res.status(401).json({ message: 'Nombre de usuario o contraseña incorrectos' });
