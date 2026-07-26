@@ -158,6 +158,5 @@ function Dashboard() {
   );
 }
 
-console.log(user);
 
 export default Dashboard;
