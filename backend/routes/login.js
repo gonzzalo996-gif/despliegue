@@ -37,12 +37,9 @@ router.post('/', async function (req, res) {
         [username]
       );
 
-      console.log("Usuario buscado:", username);
-      console.log("Resultado BD:", rows);
-
       if (rows.length > 0) {
         user = rows[0];
-        console.log("Usuario encontrado:", user);
+
       }
     } catch (dbError) {
       console.warn(
@@ -67,12 +64,8 @@ router.post('/', async function (req, res) {
       });
     }
 
-    console.log("Password recibido:", password);
-    console.log("Password guardado:", user.password);
-
     const isValidPassword = await verifyPassword(password, user.password);
 
-    console.log("isValidPassword:", isValidPassword);
 
     if (!isValidPassword) {
       return res.status(401).json({
