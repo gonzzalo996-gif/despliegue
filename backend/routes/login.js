@@ -30,9 +30,12 @@ router.post('/', async function(req, res, next) {
     try {
       const [rows] = await pool.query('SELECT * FROM `user` WHERE username = ?', [username]);
 
-        console.log("Resultado de la consulta:", rows);//temporal
+console.log("Usuario buscado:", username);
+console.log("Resultado BD:", rows);
+
       if (rows.length > 0) {
         user = rows[0];
+        console.log("Usuario encontrado:", user);
       }
     } catch (dbError) {
       console.warn('No se pudo consultar la base de datos, usando usuario de respaldo.', dbError.message);
