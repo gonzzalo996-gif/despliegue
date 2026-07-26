@@ -124,12 +124,13 @@ function Products() {
                             ) : null}
                         </div>
                     </div>
+                </div>
 
                     {error ? <div className="alert alert-danger">{error}</div> : null}
 
                     <div className="card shadow-sm border-0">
                         <div className="card-body">
-                            <div className="table-responsive">
+                            <div className="table-responsive" style={{ maxHeight: '400px', overflowY: 'auto' }}>
                                 <table className="table table-hover align-middle">
                                     <thead>
                                         <tr>
@@ -182,7 +183,7 @@ function Products() {
                         </div>
                     </div>
                 </div>
-
+<div>
                 {showModal ? (
                     <div className="modal d-block" tabIndex="-1" style={{ background: 'rgba(0,0,0,0.5)' }}>
                         <div className="modal-dialog">
