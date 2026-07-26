@@ -49,13 +49,6 @@ console.log("Resultado BD:", rows);
       return res.status(401).json({ message: 'Nombre de usuario o contraseña incorrectos' });
     }
 
-  const isValidPassword = await verifyPassword(password, user.password);
-
-   console.log("Usuario BD:", user);
-console.log("Password recibido:", password);
-console.log("Password guardado:", user.password);
-console.log("PasswordHash guardado:", user.passwordHash);
-
 const isValidPassword = await verifyPassword(password, user.passwordHash);
 
     if (!isValidPassword) {
