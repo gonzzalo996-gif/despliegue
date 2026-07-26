@@ -10,6 +10,7 @@ const { authenticateToken } = require('./utils/auth');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const loginRouter = require('./routes/login');
+const productsRouter = require('./routes/products');
 
 var app = express();
 app.use(cors({ origin: true, credentials: true }));
@@ -34,6 +35,7 @@ app.use('/api', function(req, res, next) {
 app.use('/', indexRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/login', loginRouter);
+app.use('/api/products', productsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

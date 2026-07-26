@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 function Users() {
   const [users, setUsers] = useState([]);
-  const [form, setForm] = useState({ id: null, username: '', password: '', role: 'cliente' });
+  const [form, setForm] = useState({ id: null, username: '', role: 'cliente', password: '' });
   const [showModal, setShowModal] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -12,18 +12,18 @@ function Users() {
   const token = localStorage.getItem('token');
 
   function loadUsers() {
-    fetch('${import.meta.env.VITE_API_URL}/api/users', {
+    fetch(`${import.meta.env.VITE_API_URL}/api/users`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
     })
       .then(async (response) => {
-        if (!response.ok) throw new Error('No autorizado');
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || 'No autorizado');
         setUsers(data);
       })
-      .catch(() => {
-        setError('No tienes permisos para ver esta sección');
+      .catch((err) => {
+        setError(err.message || 'No tienes permisos para ver esta sección');
       });
   }
 
@@ -100,23 +100,24 @@ function Users() {
 
   return (
     <div className="min-vh-100 bg-light p-4">
-      <div className="container">
-        <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="container py-3">
+        <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
           <div>
             <h2 className="h3 mb-1">Gestión de usuarios</h2>
-            <p className="text-muted mb-0">CRUD con tabla y modal para crear, editar y eliminar usuarios.</p>
+            <p className="text-muted mb-0">Administra las cuentas y roles del sistema de la tienda.</p>
           </div>
           <div className="d-flex gap-2">
-            <button className="btn btn-outline-secondary" onClick={() => navigate('/dashboard')}>Volver al dashboard</button>
+            <button className="btn btn-outline-secondary" onClick={() => navigate('/dashboard')}>Volver</button>
             <button className="btn btn-primary" onClick={() => setShowModal(true)}>Nuevo usuario</button>
           </div>
         </div>
 
         {error ? <div className="alert alert-danger">{error}</div> : null}
 
-        <div className="card shadow-sm border-0">
+        <div className="card shadow-sm border-0 rounded-4">
           <div className="card-body">
-            <table className="table table-hover align-middle">
+            <div className="table-responsive">
+              <table className="table table-hover align-middle">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -148,7 +149,8 @@ function Users() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
         </div>
       </div>

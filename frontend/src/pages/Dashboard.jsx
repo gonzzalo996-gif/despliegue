@@ -48,15 +48,18 @@ function Dashboard() {
 
   return (
     <div className="min-vh-100 bg-light p-4">
-      <div className="container">
-        <div className="card shadow-sm border-0">
-          <div className="card-body p-4">
-            <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="container py-3">
+        <div className="card shadow-sm border-0 rounded-4 overflow-hidden">
+          <div className="card-body p-4 p-lg-5">
+            <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
               <div>
-                <h1 className="h3 mb-1">Bienvenido al panel</h1>
-                <p className="text-muted mb-0">Tu sesión está protegida con JWT.</p>
+                <h1 className="h3 mb-1">Bienvenido al panel de GeStore</h1>
+                <p className="text-muted mb-0">Gestiona usuarios, productos y disponibilidad desde una sola vista.</p>
               </div>
-              <div className="d-flex gap-2">
+              <div className="d-flex gap-2 flex-wrap">
+                {(user?.role === 'admin' || user?.role === 'user') ? (
+                  <button className="btn btn-outline-primary" onClick={() => navigate('/products')}>Gestionar productos</button>
+                ) : null}
                 {user?.role === 'admin' ? (
                   <button className="btn btn-outline-primary" onClick={() => navigate('/users')}>Gestionar usuarios</button>
                 ) : null}
@@ -68,13 +71,13 @@ function Dashboard() {
 
             {user ? (
               <>
-                <div className="alert alert-success mb-4">
+                <div className="alert alert-success mb-4 rounded-3">
                   Sesión activa para <strong>{user.username}</strong>.
                 </div>
 
                 <div className="row g-3">
                   <div className="col-md-4">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card border-0 shadow-sm h-100 rounded-4">
                       <div className="card-body">
                         <h5 className="card-title">Estado de acceso</h5>
                         <p className="card-text text-muted mb-0">Tu sesión está protegida con JWT y solo se permite el acceso a áreas autorizadas.</p>
@@ -82,7 +85,7 @@ function Dashboard() {
                     </div>
                   </div>
                   <div className="col-md-4">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card border-0 shadow-sm h-100 rounded-4">
                       <div className="card-body">
                         <h5 className="card-title">Rol actual</h5>
                         <p className="card-text text-muted mb-0">{user.role || 'user'}</p>
@@ -90,10 +93,10 @@ function Dashboard() {
                     </div>
                   </div>
                   <div className="col-md-4">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card border-0 shadow-sm h-100 rounded-4">
                       <div className="card-body">
                         <h5 className="card-title">Acciones rápidas</h5>
-                        <p className="card-text text-muted mb-0">Puedes administrar usuarios si tu rol es administrador.</p>
+                        <p className="card-text text-muted mb-0">Puedes administrar catálogo y usuarios según tu rol.</p>
                       </div>
                     </div>
                   </div>
